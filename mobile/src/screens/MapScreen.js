@@ -4,6 +4,7 @@ import MapView, { Marker } from "react-native-maps";
 import { Text } from "react-native-paper";
 
 import AddressSearch from "../components/AddressSearch";
+import DemoNotice from "../components/DemoNotice";
 import TrafficLegend from "../components/TrafficLegend";
 import { ErrorState, LoadingState } from "../components/RequestState";
 import useApiData from "../hooks/useApiData";
@@ -55,6 +56,7 @@ export default function MapScreen() {
   return (
     <View style={styles.screen}>
       <AddressSearch onSearch={onSearch} loading={searching} />
+      <DemoNotice style={styles.notice} />
       {searchError ? <Text style={styles.error}>{searchError}</Text> : null}
       {error ? (
         <ErrorState message={error} onRetry={refresh} />
@@ -98,5 +100,6 @@ export default function MapScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#FFFFFF" },
   map: { flex: 1 },
+  notice: { marginHorizontal: 12, marginBottom: 8 },
   error: { color: "#B42318", paddingHorizontal: 12, paddingBottom: 8 },
 });

@@ -1,0 +1,122 @@
+[
+  {
+    "endereco": "Praça da Sé, São Paulo",
+    "status": 200,
+    "tempo_ms": 1027.0,
+    "nome": "Praça da Sé, Glicério, Sé, São Paulo, Região Sudeste, 01001-000, Brasil",
+    "latitude": -23.5503898,
+    "longitude": -46.633081,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:10-03:00"
+  },
+  {
+    "endereco": "Avenida Paulista, 1000",
+    "status": 200,
+    "tempo_ms": 975.2,
+    "nome": "1000, Avenida Paulista, Morro dos Ingleses, Bela Vista, São Paulo, Região Sudeste, 01310-100, Brasil",
+    "latitude": -23.5648865,
+    "longitude": -46.651918,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:12-03:00"
+  },
+  {
+    "endereco": "Estação da Luz",
+    "status": 200,
+    "tempo_ms": 1155.2,
+    "nome": "Estação da Luz, 1, Praça da Luz, Bairro da Luz, Bom Retiro, São Paulo, Região Sudeste, 01120-010, Brasil",
+    "latitude": -23.5351161,
+    "longitude": -46.6353906,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:14-03:00"
+  },
+  {
+    "endereco": "Parque Ibirapuera",
+    "status": 200,
+    "tempo_ms": 891.3,
+    "nome": "Parque Ibirapuera, Avenida Pedro Álvares Cabral, Moema, São Paulo, Região Sudeste, 04002-010, Brasil",
+    "latitude": -23.5877126,
+    "longitude": -46.6585214,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:17-03:00"
+  },
+  {
+    "endereco": "Mercado Municipal de São Paulo",
+    "status": 200,
+    "tempo_ms": 592.8,
+    "nome": "Mercado Municipal de São Paulo, 306, Rua da Cantareira, Glicério, Sé, São Paulo, Região Sudeste, 01024-900, Brasil",
+    "latitude": -23.5417332,
+    "longitude": -46.6295244,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:19-03:00"
+  },
+  {
+    "endereco": "Rua inexistente xyzzy 99999",
+    "status": 404,
+    "tempo_ms": 850.6,
+    "nome": null,
+    "latitude": null,
+    "longitude": null,
+    "erro": "Endereço não encontrado",
+    "data_hora": "2026-12-11T20:53:20-03:00"
+  },
+  {
+    "endereco": "Praça da Sé, São Paulo",
+    "status": 200,
+    "tempo_ms": 20.6,
+    "nome": "Praça da Sé, Glicério, Sé, São Paulo, Região Sudeste, 01001-000, Brasil",
+    "latitude": -23.5503898,
+    "longitude": -46.633081,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:27-03:00"
+  },
+  {
+    "endereco": "Avenida Paulista, 1000",
+    "status": 200,
+    "tempo_ms": 1.9,
+    "nome": "1000, Avenida Paulista, Morro dos Ingleses, Bela Vista, São Paulo, Região Sudeste, 01310-100, Brasil",
+    "latitude": -23.5648865,
+    "longitude": -46.651918,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:28-03:00"
+  },
+  {
+    "endereco": "Estação da Luz",
+    "status": 200,
+    "tempo_ms": 1.6,
+    "nome": "Estação da Luz, 1, Praça da Luz, Bairro da Luz, Bom Retiro, São Paulo, Região Sudeste, 01120-010, Brasil",
+    "latitude": -23.5351161,
+    "longitude": -46.6353906,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:29-03:00"
+  },
+  {
+    "endereco": "Parque Ibirapuera",
+    "status": 200,
+    "tempo_ms": 4.8,
+    "nome": "Parque Ibirapuera, Avenida Pedro Álvares Cabral, Moema, São Paulo, Região Sudeste, 04002-010, Brasil",
+    "latitude": -23.5877126,
+    "longitude": -46.6585214,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:30-03:00"
+  },
+  {
+    "endereco": "Mercado Municipal de São Paulo",
+    "status": 200,
+    "tempo_ms": 1.6,
+    "nome": "Mercado Municipal de São Paulo, 306, Rua da Cantareira, Glicério, Sé, São Paulo, Região Sudeste, 01024-900, Brasil",
+    "latitude": -23.5417332,
+    "longitude": -46.6295244,
+    "erro": null,
+    "data_hora": "2026-12-11T20:53:31-03:00"
+  },
+  {
+    "endereco": "Rua inexistente xyzzy 99999",
+    "status": 404,
+    "tempo_ms": 1.7,
+    "nome": null,
+    "latitude": null,
+    "longitude": null,
+    "erro": "Endereço não encontrado",
+    "data_hora": "2026-12-11T20:53:32-03:00"
+  }
+]

@@ -1,6 +1,9 @@
+import math
+
 from flask import Blueprint, current_app, jsonify, request
 
-from services.busca import GeocodingError, buscar_endereco
+from configuracao import Config
+from services.busca import GeocodingError, LimiteExcedido, buscar_endereco
 from services.geolocalizacao import listar_regioes, obter_regiao
 from services.mapa import obter_configuracao_mapa
 from services.traffic import obter_dados_trafego, obter_trafego_regiao
@@ -54,6 +57,12 @@ def busca():
 
     try:
         resultado = buscar_endereco(endereco)
+    except LimiteExcedido:
+        resposta = jsonify(
+            {"erro": "Muitas pesquisas em sequência. Tente novamente em instantes."}
+        )
+        retry = str(math.ceil(Config.NOMINATIM_INTERVALO_MINIMO_SECONDS))
+        return resposta, 429, {"Retry-After": retry}
     except GeocodingError:
         current_app.logger.exception("Falha ao consultar o serviço de geocodificação")
         return jsonify({"erro": "Serviço de busca indisponível"}), 502

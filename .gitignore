@@ -12,3 +12,9 @@ mobile/node_modules/
 
 # Ambiente
 .env
+
+# Python (qualquer nível)
+**/__pycache__/
+
+# Ambiente (qualquer nível)
+**/.env

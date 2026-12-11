@@ -7,7 +7,7 @@ Aplicativo mobile para consulta de trânsito e mobilidade urbana em São Paulo. 
 Para acompanhar passo a passo como a tela se comunica com a API e descobrir onde alterar cada funcionalidade, consulte o [guia de funcionamento do código](docs/COMO_O_CODIGO_FUNCIONA.md).
 
 ```text
-┌─────────────────────────────┐       HTTPS / JSON       ┌─────────────────────────┐
+┌─────────────────────────────┐    HTTP / JSON (local)   ┌─────────────────────────┐
 │ Celular                     │ ───────────────────────► │ API Flask               │
 │ React Native + Navigation   │ ◄─────────────────────── │ rotas → serviços        │
 │ Paper + Axios + mapa OSM    │                           └────────────┬────────────┘
@@ -16,6 +16,8 @@ Para acompanhar passo a passo como a tela se comunica com a API e descobrir onde
                                                                        ▼
                                                          Nominatim (geocodificação)
 ```
+
+No ambiente local, o app fala com a API por HTTP simples. Em uma implantação pública, a API deve ficar atrás de um proxy reverso com HTTPS.
 
 O mapa é renderizado pelo provedor nativo da plataforma (Google Maps no Android e Apple Maps no iOS), sem baixar tiles de servidores públicos. O backend não retransmite imagens de mapa. Os serviços Flask isolam as regras de trânsito, os dados das regiões, a geocodificação e a configuração do mapa; rotas apenas validam parâmetros, chamam serviços e serializam respostas. A API stateless pode ser escalada horizontalmente. Uma integração futura de trânsito real pode substituir os dados simulados sem alterar os contratos consumidos pelo app.
 

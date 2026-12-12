@@ -1,0 +1,62 @@
+test_cache_avoids_second_nominatim_call (tests.test_api.BuscaCacheELimiteTests.test_cache_avoids_second_nominatim_call) ... ok
+test_cache_expires_after_ttl (tests.test_api.BuscaCacheELimiteTests.test_cache_expires_after_ttl) ... ok
+test_nominatim_error_is_not_cached (tests.test_api.BuscaCacheELimiteTests.test_nominatim_error_is_not_cached) ... ERROR:app:Falha ao consultar o serviço de geocodificação
+Traceback (most recent call last):
+  File "C:\Users\taboo\UrbanMob-SP---Monitoramento-Inteligente-de-Transito\back-end\servicos\services\busca.py", line 112, in _consultar_nominatim
+    response = requests.get(
+        Config.NOMINATIM_URL,
+    ...<8 lines>...
+        timeout=Config.GEOCODING_TIMEOUT_SECONDS,
+    )
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1232, in _execute_mock_call
+    raise result
+requests.exceptions.Timeout: lento
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\taboo\UrbanMob-SP---Monitoramento-Inteligente-de-Transito\back-end\servicos\rotas.py", line 59, in busca
+    resultado = buscar_endereco(endereco)
+  File "C:\Users\taboo\UrbanMob-SP---Monitoramento-Inteligente-de-Transito\back-end\servicos\services\busca.py", line 105, in buscar_endereco
+    resultado = _consultar_nominatim(endereco)
+  File "C:\Users\taboo\UrbanMob-SP---Monitoramento-Inteligente-de-Transito\back-end\servicos\services\busca.py", line 127, in _consultar_nominatim
+    raise GeocodingError("Serviço de busca indisponível") from error
+services.busca.GeocodingError: Serviço de busca indisponível
+ok
+test_not_found_is_cached (tests.test_api.BuscaCacheELimiteTests.test_not_found_is_cached) ... ok
+test_rate_limit_holds_under_concurrency (tests.test_api.BuscaCacheELimiteTests.test_rate_limit_holds_under_concurrency) ... ok
+test_rate_limit_returns_429_when_exceeded (tests.test_api.BuscaCacheELimiteTests.test_rate_limit_returns_429_when_exceeded) ... ok
+test_dashboard_returns_city_metrics (tests.test_api.UrbanMobApiTests.test_dashboard_returns_city_metrics) ... ok
+test_map_endpoint_uses_native_maps_without_external_tiles (tests.test_api.UrbanMobApiTests.test_map_endpoint_uses_native_maps_without_external_tiles) ... ok
+test_region_traffic_is_case_insensitive (tests.test_api.UrbanMobApiTests.test_region_traffic_is_case_insensitive) ... ok
+test_regions_include_map_and_traffic_fields (tests.test_api.UrbanMobApiTests.test_regions_include_map_and_traffic_fields) ... ok
+test_root_and_status_are_available (tests.test_api.UrbanMobApiTests.test_root_and_status_are_available) ... ok
+test_search_reports_no_result (tests.test_api.UrbanMobApiTests.test_search_reports_no_result) ... ok
+test_search_reports_upstream_failure (tests.test_api.UrbanMobApiTests.test_search_reports_upstream_failure) ... ERROR:app:Falha ao consultar o serviço de geocodificação
+Traceback (most recent call last):
+  File "C:\Users\taboo\UrbanMob-SP---Monitoramento-Inteligente-de-Transito\back-end\servicos\rotas.py", line 59, in busca
+    resultado = buscar_endereco(endereco)
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\taboo\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+services.busca.GeocodingError: upstream
+ok
+test_search_requires_an_address (tests.test_api.UrbanMobApiTests.test_search_requires_an_address) ... ok
+test_search_returns_coordinates (tests.test_api.UrbanMobApiTests.test_search_returns_coordinates) ... ok
+test_unknown_region_returns_json_not_found (tests.test_api.UrbanMobApiTests.test_unknown_region_returns_json_not_found) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.122s
+
+OK

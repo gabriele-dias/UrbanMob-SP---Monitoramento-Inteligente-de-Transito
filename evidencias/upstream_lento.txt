@@ -1,0 +1,12 @@
+# teste_upstream_lento | Nominatim simulado com atraso de 10 s
+# timeout de geocodificação configurado: 5 s
+
+/traffic sem carga (20 sequenciais): mediana 1.4 ms
+/traffic com 5 buscas presas (50 simultâneas): 50/50 com 200, mediana 25.5 ms, máx 41.7 ms
+
+/buscar contra o serviço lento:
+  busca 1: HTTP 502 em 5.01 s
+  busca 2: HTTP 502 em 5.01 s
+  busca 3: HTTP 502 em 5.01 s
+  busca 4: HTTP 502 em 5.01 s
+  busca 5: HTTP 502 em 5.01 s

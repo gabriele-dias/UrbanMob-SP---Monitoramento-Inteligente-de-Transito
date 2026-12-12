@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { ScrollView, View } from "react-native";
 import { Text } from "react-native-paper";
 
+import DemoNotice from "../components/DemoNotice";
 import RegionCard from "../components/RegionCard";
 import { ErrorState, LoadingState } from "../components/RequestState";
 import useApiData from "../hooks/useApiData";
@@ -21,6 +22,7 @@ export default function RegionsScreen({ navigation }) {
       <Text variant="titleLarge" style={commonStyles.title}>
         Regiões monitoradas
       </Text>
+      <DemoNotice />
       {error ? <ErrorState message={error} onRetry={refresh} /> : null}
       {(data || []).map((region) => (
         <RegionCard

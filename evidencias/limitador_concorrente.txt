@@ -1,0 +1,9 @@
+# teste_limitador_concorrente | 20 buscas simultâneas, Nominatim simulado
+# intervalo mínimo por processo: 1.0 s
+
+Rajada: {200: 1, 429: 19} | Retry-After nas 429: ['1']
+Consultas que chegaram ao Nominatim simulado: 1
+Repetição do endereço aprovado (variação de caixa/espaços): HTTP 200, consultas externas = 1
+Nova busca após o intervalo: HTTP 200, consultas externas = 2
+
+RESULTADO: APROVADO

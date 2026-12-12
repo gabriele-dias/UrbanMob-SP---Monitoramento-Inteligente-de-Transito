@@ -18,3 +18,6 @@ mobile/node_modules/
 
 # Ambiente (qualquer nível)
 **/.env
+
+# Expo (gerado ao rodar expo start)
+mobile/.expo/

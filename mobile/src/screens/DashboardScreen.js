@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 
+import DemoNotice from "../components/DemoNotice";
 import MetricCard from "../components/MetricCard";
 import { ErrorState, LoadingState } from "../components/RequestState";
 import useApiData from "../hooks/useApiData";
@@ -29,6 +30,7 @@ export default function DashboardScreen() {
       <Text variant="titleLarge" style={commonStyles.title}>
         Trânsito em São Paulo
       </Text>
+      <DemoNotice />
       {error ? <ErrorState message={error} onRetry={refresh} /> : null}
       <View style={styles.row}>
         <MetricCard

@@ -6,7 +6,7 @@ import { colors } from "../styles/theme";
 const items = [
   { label: "Leve", color: colors.light },
   { label: "Moderado", color: colors.moderate },
-  { label: "Intenso", color: colors.heavy },
+  { label: "Alto", color: colors.heavy },
 ];
 
 export default function TrafficLegend() {

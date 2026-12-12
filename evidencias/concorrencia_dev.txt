@@ -1,0 +1,35 @@
+# teste_concorrencia | alvo=http://127.0.0.1:5000 | 50 simultâneas por rota
+# cliente: Windows-11-10.0.26300-SP0 | Python 3.13.3
+
+## rodada 1 | 2026-12-11 20:53:33
+rota                    sucesso  mediana_ms   p95_ms   max_ms  consistente
+/status                 50/50          51.8     84.2     86.5  sim
+/traffic                50/50          38.8     73.9     76.9  sim
+/traffic/Zona%20Sul     50/50          38.8     87.0     92.1  sim
+/regioes                50/50          45.2     76.7     83.5  sim
+/regioes/Centro         50/50          57.3     98.2    101.7  sim
+/mapa                   50/50          76.9    116.0    120.1  sim
+TOTAL rodada 1: 300/300 com sucesso (100.0%)
+RESUMO_JSON {"rodada": 1, "linhas": [{"rota": "/status", "sucesso": 50, "total": 50, "mediana": 51.79004999990866, "p95": 84.20549999937066, "max": 86.48569999968458, "consistente": true, "erros": []}, {"rota": "/traffic", "sucesso": 50, "total": 50, "mediana": 38.77740000007179, "p95": 73.93559999945865, "max": 76.85080000010203, "consistente": true, "erros": []}, {"rota": "/traffic/Zona%20Sul", "sucesso": 50, "total": 50, "mediana": 38.75470000002679, "p95": 86.97059999940393, "max": 92.07670000068902, "consistente": true, "erros": []}, {"rota": "/regioes", "sucesso": 50, "total": 50, "mediana": 45.171650001066155, "p95": 76.70499999949243, "max": 83.5402000011527, "consistente": true, "erros": []}, {"rota": "/regioes/Centro", "sucesso": 50, "total": 50, "mediana": 57.268099999419064, "p95": 98.23379999943427, "max": 101.69490000043879, "consistente": true, "erros": []}, {"rota": "/mapa", "sucesso": 50, "total": 50, "mediana": 76.94509999964794, "p95": 116.02560000028461, "max": 120.06280000059633, "consistente": true, "erros": []}]}
+
+## rodada 2 | 2026-12-11 20:53:34
+rota                    sucesso  mediana_ms   p95_ms   max_ms  consistente
+/status                 50/50          47.5     86.3     88.9  sim
+/traffic                50/50          42.1     76.7     79.8  sim
+/traffic/Zona%20Sul     50/50         263.6    273.3    274.5  sim
+/regioes                50/50          61.4     94.3     97.8  sim
+/regioes/Centro         50/50          40.2     78.8     82.8  sim
+/mapa                   50/50          43.7     75.1     78.2  sim
+TOTAL rodada 2: 300/300 com sucesso (100.0%)
+RESUMO_JSON {"rodada": 2, "linhas": [{"rota": "/status", "sucesso": 50, "total": 50, "mediana": 47.51070000020263, "p95": 86.3097999990714, "max": 88.86300000085612, "consistente": true, "erros": []}, {"rota": "/traffic", "sucesso": 50, "total": 50, "mediana": 42.14669999964826, "p95": 76.67269999910786, "max": 79.77820000087377, "consistente": true, "erros": []}, {"rota": "/traffic/Zona%20Sul", "sucesso": 50, "total": 50, "mediana": 263.6216000000786, "p95": 273.2773999996425, "max": 274.46539999982633, "consistente": true, "erros": []}, {"rota": "/regioes", "sucesso": 50, "total": 50, "mediana": 61.39640000037616, "p95": 94.34090000104334, "max": 97.7578000001813, "consistente": true, "erros": []}, {"rota": "/regioes/Centro", "sucesso": 50, "total": 50, "mediana": 40.153900000404974, "p95": 78.8009999996575, "max": 82.759700000679, "consistente": true, "erros": []}, {"rota": "/mapa", "sucesso": 50, "total": 50, "mediana": 43.66625000056956, "p95": 75.10460000048624, "max": 78.16780000030121, "consistente": true, "erros": []}]}
+
+## rodada 3 | 2026-12-11 20:53:35
+rota                    sucesso  mediana_ms   p95_ms   max_ms  consistente
+/status                 50/50          37.3     65.8     68.2  sim
+/traffic                50/50          39.8     82.6     86.4  sim
+/traffic/Zona%20Sul     50/50          47.3     79.7     81.3  sim
+/regioes                50/50          38.3     68.4     70.5  sim
+/regioes/Centro         50/50          46.6     77.6     82.2  sim
+/mapa                   50/50          40.3     70.9     75.0  sim
+TOTAL rodada 3: 300/300 com sucesso (100.0%)
+RESUMO_JSON {"rodada": 3, "linhas": [{"rota": "/status", "sucesso": 50, "total": 50, "mediana": 37.29345000010653, "p95": 65.75909999992291, "max": 68.20699999843782, "consistente": true, "erros": []}, {"rota": "/traffic", "sucesso": 50, "total": 50, "mediana": 39.82519999863143, "p95": 82.5593999998091, "max": 86.35809999941557, "consistente": true, "erros": []}, {"rota": "/traffic/Zona%20Sul", "sucesso": 50, "total": 50, "mediana": 47.270349999052996, "p95": 79.6915999999328, "max": 81.28349999969942, "consistente": true, "erros": []}, {"rota": "/regioes", "sucesso": 50, "total": 50, "mediana": 38.29440000026807, "p95": 68.44640000053914, "max": 70.54520000019693, "consistente": true, "erros": []}, {"rota": "/regioes/Centro", "sucesso": 50, "total": 50, "mediana": 46.57640000095853, "p95": 77.61159999972733, "max": 82.24210000116727, "consistente": true, "erros": []}, {"rota": "/mapa", "sucesso": 50, "total": 50, "mediana": 40.26224999870465, "p95": 70.87619999947492, "max": 75.0343999989127, "consistente": true, "erros": []}]}

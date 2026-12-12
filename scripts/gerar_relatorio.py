@@ -283,10 +283,11 @@ ALTERACOES = [
      "__pycache__ ignorados em qualquer nível.", "Higiene do repositório (P2.4)", "Não"],
     ["back-end/servicos/traffic.py, geolocalizacao.py", "Removidos (só reexportavam services/).", "Duplicação (P2.4)",
      "Não"],
-    ["back-end/servicos/google_maps.py", "Movido para experimentos/ com README; não é usado por nenhuma rota.",
-     "Código morto que imprimia a resposta com print (P2.4)", "Não"],
-    ["README.md", "Diagrama: \"HTTPS / JSON\" passa a \"HTTP / JSON (local)\", com nota sobre HTTPS via proxy em "
-     "produção.", "Correção (P2.4)", "Não"],
+    ["back-end/servicos/google_maps.py e GOOGLE_API_KEY em configuracao.py", "Removidos; não eram usados por "
+     "nenhuma rota.", "Código morto que imprimia a resposta com print (P2.4)", "Não"],
+    ["README.md, README_FUNCIONAMENTO.md, docs/COMO_O_CODIGO_FUNCIONA.md", "Documentação reunida em um único "
+     "README com instalação, execução da API, abertura do app no Expo Go e solução de problemas; o diagrama "
+     "\"HTTPS / JSON\" deixou de existir (a execução local usa HTTP).", "Correção e simplificação (P2.4)", "Não"],
     ["back-end/servicos/scripts/*, scripts/gerar_relatorio.py, evidencias/", "Scripts de teste e geração deste "
      "relatório; saídas brutas.", "Evidências (P1)", "Não"],
 ]

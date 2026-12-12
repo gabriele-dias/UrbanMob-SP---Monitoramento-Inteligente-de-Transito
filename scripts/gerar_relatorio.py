@@ -105,7 +105,7 @@ def terminal(texto, legenda, fonte):
 def imagem(nome, legenda):
     caminho = os.path.join(PRINTS, nome)
     if not os.path.exists(caminho):
-        return [p(f"<i>{esc(nome)}: não executado.</i> {esc(MOTIVO_CELULAR)}", AVISO)]
+        return [p(f"<i>{esc(nome)}</i> - {esc(legenda)}: {esc(MOTIVO_CELULAR)}", AVISO)]
     img = Image(caminho)
     escala = min(7.5 * cm / img.imageWidth, 15 * cm / img.imageHeight)
     img.drawWidth, img.drawHeight = img.imageWidth * escala, img.imageHeight * escala
@@ -196,8 +196,8 @@ def secao_busca():
     out += [p(
         f"Script <font name='Courier'>back-end/servicos/scripts/teste_busca_real.py</font> contra o servidor "
         f"local (<font name='Courier'>python app.py</font>) consultando o Nominatim real, com 1,1 s entre "
-        f"consultas. Foram {len(tentativas)} tentativas em {len({t['data_hora'][:16] for t in tentativas})} "
-        f"execuções; {ok} tiveram a resposta esperada (200 ou 404 para o endereço inexistente) e nenhuma "
+        f"consultas. Foram {len(tentativas)} tentativas em "
+        f"{sum(1 for t in tentativas if t['endereco'] == tentativas[0]['endereco'])} execuções; {ok} tiveram a resposta esperada (200 ou 404 para o endereço inexistente) e nenhuma "
         "teve timeout. A segunda execução repete os mesmos endereços e é atendida pelo cache, o que explica "
         "os tempos de 1 a 20 ms contra 0,6 a 1,2 s da primeira.")]
     linhas = [[
@@ -206,7 +206,7 @@ def secao_busca():
         f"{t['latitude']:.5f}, {t['longitude']:.5f}" if t["latitude"] is not None else "-",
     ] for t in tentativas]
     out += tabela(["Data/hora", "Endereço", "HTTP", "ms", "Nome retornado", "Lat, lon"], linhas,
-                  [2.6, 3.0, 1.0, 1.2, 6.2, 3.0],
+                  [2.5, 2.9, 1.2, 1.4, 6.0, 3.0],
                   "Tabela 3 - Todas as tentativas de busca real", "evidencias/busca_real.json")
     out += [p("Prints no celular", H2)]
     out += imagem("busca_ok.png", "Figura 1 - Marcador do endereço pesquisado no mapa")
@@ -224,7 +224,7 @@ def tabela_concorrencia(texto, legenda, fonte):
                            f"{l['max']:.1f}", f"{l['sucesso']}/{l['total']} ({100 * l['sucesso'] / l['total']:.0f}%)",
                            "sim" if l["consistente"] else "não"])
     return tabela(["Rodada", "Rota", "Mediana ms", "p95 ms", "Máx ms", "Sucesso", "Consistente"], linhas,
-                  [1.4, 3.8, 2.0, 1.7, 1.7, 3.0, 2.0], legenda, fonte)
+                  [1.6, 3.4, 2.0, 1.7, 1.7, 3.0, 2.2], legenda, fonte)
 
 
 def secao_concorrencia():

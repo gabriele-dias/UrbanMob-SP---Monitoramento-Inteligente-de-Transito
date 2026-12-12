@@ -52,7 +52,7 @@ MOTIVO_DOCKER = (
 )
 MOTIVO_CELULAR = (
     "Não executado. Os prints precisam ser feitos no celular com o Expo Go, com a API "
-    "rodando na mesma rede; a sessão automatizada não tem acesso a um aparelho. "
+    "rodando na mesma rede; ainda não foram feitos. "
     "Salvar os arquivos em evidencias/prints/ com os nomes indicados e rodar este "
     "script de novo para incluí-los."
 )
@@ -137,7 +137,7 @@ def secao_ambiente():
         ["Python", platform.python_version()],
         ["Node.js", cmd(["node", "--version"]) or "não disponível"],
         ["CPU", nucleos()],
-        ["Celular e versão do Expo Go", "não informado (prints do celular não executados nesta sessão)"],
+        ["Celular e versão do Expo Go", "não informado (prints do celular ainda não feitos)"],
         ["Docker", "instalado (Docker Desktop), mas sem executar: virtualização desabilitada na BIOS"],
     ]
     return [p("1. Ambiente e versão", H1)] + tabela(
@@ -230,7 +230,7 @@ def tabela_concorrencia(texto, legenda, fonte):
 def secao_concorrencia():
     out = [p("4. Concorrência", H1), p(
         "O roteiro previa os anexos teste_concorrencia.py e teste_upstream_lento.py da conversa da APS. "
-        "Eles não estavam disponíveis nesta sessão, então os scripts foram reescritos com a mesma finalidade "
+        "Eles não estavam disponíveis no repositório, então os scripts foram reescritos com a mesma finalidade "
         "(somente biblioteca padrão) em <font name='Courier'>back-end/servicos/scripts/</font>. Os números "
         "abaixo saem desses scripts e não são diretamente comparáveis aos da versão anterior do texto. "
         "Cliente e servidor rodaram na mesma máquina (Tabela 1); 50 requisições simultâneas por rota, "
@@ -314,7 +314,7 @@ def secao_alteracoes():
         "User-Agent; sem persistência e sem autenticação. Os campos das respostas JSON não mudaram.")]
     out += [p("O que ficou de fora", H2), p(
         "P2.1 implementado, mas não executado (Docker indisponível). P2.3 implementado, mas sem prints novos "
-        "(sem celular nesta sessão). P3.1 (SQLite) e P3.2 (SUS) não foram feitos.")]
+        "(prints do celular pendentes). P3.1 (SQLite) e P3.2 (SUS) não foram feitos.")]
     return out
 
 
@@ -330,8 +330,8 @@ def secao_telas():
 def secao_usabilidade():
     if ler("usabilidade.csv") is None:
         return [p("7. Usabilidade", H1), p(
-            "Não executado. A avaliação SUS (P3.2) exige 5 a 10 participantes usando o app no celular; isso "
-            "não pode ser feito por uma sessão automatizada e não houve participantes.", AVISO)]
+            "Não executado. A avaliação SUS (P3.2) exige 5 a 10 participantes usando o app no celular "
+            "e ainda não foi realizada.", AVISO)]
     return [p("7. Usabilidade", H1), p("evidencias/usabilidade.csv existe, mas o cálculo automático ainda "
                                       "não foi implementado neste script.", AVISO)]
 
@@ -345,7 +345,7 @@ def secao_persistencia():
 def secao_pendencias():
     linhas = [
         ["P1.1 prints no celular (busca_ok, busca_nao_encontrada, erro_servidor_offline)", "Não executado",
-         "Exige aparelho com Expo Go; sessão automatizada sem acesso a celular"],
+         "Exige aparelho com Expo Go; prints ainda não feitos"],
         ["P1.2 concorrência com Gunicorn (3 rodadas)", "Não executado", "Gunicorn não roda no Windows; Docker sem "
          "virtualização habilitada na BIOS"],
         ["P1.2 scripts anexos da conversa da APS", "Substituídos", "Anexos não disponíveis; scripts equivalentes "
@@ -363,7 +363,7 @@ def secao_pendencias():
     ]
     return [p("9. Pendências e limitações", H1)] + tabela(
         ["Item", "Situação", "Motivo"], linhas, [7.0, 2.6, 7.4],
-        "Tabela 7 - Pendências", "execução desta sessão")
+        "Tabela 7 - Pendências", "execução dos scripts de evidência")
 
 
 def rodape(canvas, doc):

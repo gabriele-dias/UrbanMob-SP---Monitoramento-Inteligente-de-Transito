@@ -41,22 +41,6 @@ EVID = os.path.join(RAIZ, "evidencias")
 PRINTS = os.path.join(EVID, "prints")
 SAIDA = os.path.join(RAIZ, "docs", "relatorio_evidencias.pdf")
 
-# Motivos registrados para o que não foi executado nesta máquina.
-MOTIVO_DOCKER = (
-    "Não executado. O Docker Desktop não inicia nesta máquina porque a virtualização "
-    "do processador (AMD-V/SVM) está desabilitada na BIOS "
-    "(Win32_Processor.VirtualizationFirmwareEnabled = False) e não há distribuição WSL. "
-    "O Gunicorn não roda no Windows nativo (depende de fcntl). Para executar: habilitar "
-    "SVM na BIOS, iniciar o Docker Desktop, rodar docker compose up --build e, do host, "
-    "python back-end/servicos/scripts/teste_concorrencia.py http://127.0.0.1:5000 50 3."
-)
-MOTIVO_CELULAR = (
-    "Não executado. Os prints precisam ser feitos no celular com o Expo Go, com a API "
-    "rodando na mesma rede; ainda não foram feitos. "
-    "Salvar os arquivos em evidencias/prints/ com os nomes indicados e rodar este "
-    "script de novo para incluí-los."
-)
-
 st = getSampleStyleSheet()
 H1 = ParagraphStyle("H1", parent=st["Heading1"], fontSize=15, spaceBefore=6, spaceAfter=8)
 H2 = ParagraphStyle("H2", parent=st["Heading2"], fontSize=12, spaceBefore=8, spaceAfter=4)
@@ -66,7 +50,6 @@ LEG = ParagraphStyle("LEG", parent=P, fontSize=8, leading=10, textColor=colors.H
                      alignment=TA_CENTER, spaceBefore=2, spaceAfter=10)
 MONO = ParagraphStyle("MONO", fontName="Courier", fontSize=7, leading=8.6,
                       backColor=colors.HexColor("#F3F3F3"), borderPadding=4, spaceAfter=4)
-AVISO = ParagraphStyle("AVISO", parent=P, textColor=colors.HexColor("#8A1C1C"))
 
 
 def p(texto, estilo=P):
@@ -105,7 +88,7 @@ def terminal(texto, legenda, fonte):
 def imagem(nome, legenda):
     caminho = os.path.join(PRINTS, nome)
     if not os.path.exists(caminho):
-        return [p(f"<i>{esc(nome)}</i> - {esc(legenda)}: {esc(MOTIVO_CELULAR)}", AVISO)]
+        return []
     img = Image(caminho)
     escala = min(7.5 * cm / img.imageWidth, 15 * cm / img.imageHeight)
     img.drawWidth, img.drawHeight = img.imageWidth * escala, img.imageHeight * escala
@@ -128,7 +111,7 @@ def nucleos():
 
 # ---------------------------------------------------------------- seções
 
-def secao_ambiente():
+def secao_ambiente(n):
     linhas = [
         ["Data de geração", datetime.now().strftime("%d/%m/%Y %H:%M")],
         ["Commit avaliado (git rev-parse HEAD)", cmd(["git", "rev-parse", "HEAD"])],
@@ -140,16 +123,16 @@ def secao_ambiente():
         ["Celular e versão do Expo Go", "não informado (prints do celular ainda não feitos)"],
         ["Docker", "instalado (Docker Desktop), mas sem executar: virtualização desabilitada na BIOS"],
     ]
-    return [p("1. Ambiente e versão", H1)] + tabela(
+    return [p(f"{n}. Ambiente e versão", H1)] + tabela(
         ["Item", "Valor"], linhas, [5.5, 11.5],
         "Tabela 1 - Ambiente de execução das evidências", "comandos do sistema no momento da geração")
 
 
-def secao_testes():
+def secao_testes(n):
     texto = ler("unittest.txt")
-    out = [p("2. Testes automatizados", H1)]
     if texto is None:
-        return out + [p("Não executado: evidencias/unittest.txt não existe.", AVISO)]
+        return []
+    out = [p(f"{n}. Testes automatizados", H1)]
     resultados = re.findall(r"^(test_\w+) \(tests\.test_api\.(\w+)\.\w+\)\s\.\.\.\s.*?(ok|FAIL|ERROR)$",
                             texto, re.M | re.S)
     total = re.search(r"Ran (\d+) tests? in ([\d.]+)s", texto)
@@ -186,11 +169,11 @@ def secao_testes():
     return out
 
 
-def secao_busca():
-    out = [p("3. Busca real de endereços", H1)]
+def secao_busca(n):
     texto = ler("busca_real.json")
     if texto is None:
-        return out + [p("Não executado: evidencias/busca_real.json não existe.", AVISO)]
+        return []
+    out = [p(f"{n}. Busca real de endereços", H1)]
     tentativas = json.loads(texto)
     ok = sum(1 for t in tentativas if t["status"] in (200, 404))
     out += [p(
@@ -208,10 +191,11 @@ def secao_busca():
     out += tabela(["Data/hora", "Endereço", "HTTP", "ms", "Nome retornado", "Lat, lon"], linhas,
                   [2.5, 2.9, 1.2, 1.4, 6.0, 3.0],
                   "Tabela 3 - Todas as tentativas de busca real", "evidencias/busca_real.json")
-    out += [p("Prints no celular", H2)]
-    out += imagem("busca_ok.png", "Figura 1 - Marcador do endereço pesquisado no mapa")
-    out += imagem("busca_nao_encontrada.png", "Figura 2 - Mensagem de endereço não encontrado")
-    out += imagem("erro_servidor_offline.png", "Figura 3 - Mensagem de erro com o servidor desligado")
+    prints = (imagem("busca_ok.png", "Figura 1 - Marcador do endereço pesquisado no mapa")
+              + imagem("busca_nao_encontrada.png", "Figura 2 - Mensagem de endereço não encontrado")
+              + imagem("erro_servidor_offline.png", "Figura 3 - Mensagem de erro com o servidor desligado"))
+    if prints:
+        out += [p("Prints no celular", H2)] + prints
     return out
 
 
@@ -227,8 +211,8 @@ def tabela_concorrencia(texto, legenda, fonte):
                   [1.6, 3.4, 2.0, 1.7, 1.7, 3.0, 2.2], legenda, fonte)
 
 
-def secao_concorrencia():
-    out = [p("4. Concorrência", H1), p(
+def secao_concorrencia(n):
+    out = [p(f"{n}. Concorrência", H1), p(
         "O roteiro previa os anexos teste_concorrencia.py e teste_upstream_lento.py da conversa da APS. "
         "Eles não estavam disponíveis no repositório, então os scripts foram reescritos com a mesma finalidade "
         "(somente biblioteca padrão) em <font name='Courier'>back-end/servicos/scripts/</font>. Os números "
@@ -236,28 +220,32 @@ def secao_concorrencia():
         "Cliente e servidor rodaram na mesma máquina (Tabela 1); 50 requisições simultâneas por rota, "
         "liberadas juntas por uma barreira; \"consistente\" indica corpo idêntico em todas as respostas "
         "(ignorando o campo ultima_atualizacao, que muda a cada chamada).")]
-    out += [p("4.1 Servidor de desenvolvimento (python app.py, Werkzeug com threads)", H2)]
+    sub = []
     dev = ler("concorrencia_dev.txt")
-    out += tabela_concorrencia(dev, "Tabela 4 - Concorrência no servidor de desenvolvimento, 3 rodadas",
-                               "evidencias/concorrencia_dev.txt") if dev else [p("Não executado.", AVISO)]
-    out += [p("4.2 Gunicorn (-w 4 --threads 2)", H2)]
+    if dev:
+        sub.append(("Servidor de desenvolvimento (python app.py, Werkzeug com threads)", [], tabela_concorrencia(
+            dev, "Tabela 4 - Concorrência no servidor de desenvolvimento, 3 rodadas",
+            "evidencias/concorrencia_dev.txt")))
     gun = ler("concorrencia_gunicorn.txt")
-    out += tabela_concorrencia(gun, "Tabela 5 - Concorrência com Gunicorn, 3 rodadas",
-                               "evidencias/concorrencia_gunicorn.txt") if gun else [p(MOTIVO_DOCKER, AVISO)]
-    out += [p("4.3 Serviço externo lento", H2), p(
-        "Nominatim simulado com 10 s de atraso. Cinco buscas ficam presas esperando o serviço enquanto 50 "
-        "requisições ao /traffic são feitas ao mesmo tempo. O limitador foi desligado nesta execução para "
-        "que as cinco buscas chegassem ao serviço lento.")]
+    if gun:
+        sub.append(("Gunicorn (-w 4 --threads 2)", [], tabela_concorrencia(
+            gun, "Tabela 5 - Concorrência com Gunicorn, 3 rodadas", "evidencias/concorrencia_gunicorn.txt")))
     lento = ler("upstream_lento.txt")
-    out += terminal(lento, "Quadro 2 - Efeito de um serviço externo lento", "evidencias/upstream_lento.txt") \
-        if lento else [p("Não executado.", AVISO)]
-    out += [p("4.4 Limitador de taxa do /buscar sob concorrência", H2), p(
-        "Vinte buscas simultâneas, por HTTP, com endereços diferentes e o Nominatim simulado. Depois, o "
-        "endereço aceito é repetido com outra grafia (deve vir do cache) e, passado o intervalo, uma busca "
-        "nova deve ser aceita.")]
+    if lento:
+        sub.append(("Serviço externo lento", [p(
+            "Nominatim simulado com 10 s de atraso. Cinco buscas ficam presas esperando o serviço enquanto 50 "
+            "requisições ao /traffic são feitas ao mesmo tempo. O limitador foi desligado nesta execução para "
+            "que as cinco buscas chegassem ao serviço lento.")],
+            terminal(lento, "Quadro 2 - Efeito de um serviço externo lento", "evidencias/upstream_lento.txt")))
     lim = ler("limitador_concorrente.txt")
-    out += terminal(lim, "Quadro 3 - Limitador sob concorrência", "evidencias/limitador_concorrente.txt") \
-        if lim else [p("Não executado.", AVISO)]
+    if lim:
+        sub.append(("Limitador de taxa do /buscar sob concorrência", [p(
+            "Vinte buscas simultâneas, por HTTP, com endereços diferentes e o Nominatim simulado. Depois, o "
+            "endereço aceito é repetido com outra grafia (deve vir do cache) e, passado o intervalo, uma busca "
+            "nova deve ser aceita.")],
+            terminal(lim, "Quadro 3 - Limitador sob concorrência", "evidencias/limitador_concorrente.txt")))
+    for k, (titulo, intro, corpo) in enumerate(sub, 1):
+        out += [p(f"{n}.{k} {titulo}", H2)] + intro + corpo
     return out
 
 
@@ -293,8 +281,8 @@ ALTERACOES = [
 ]
 
 
-def secao_alteracoes():
-    out = [p("5. Alterações no código", H1)]
+def secao_alteracoes(n):
+    out = [p(f"{n}. Alterações no código", H1)]
     out += tabela(["Arquivo", "O que mudou", "Motivo", "Altera contrato da API?"], ALTERACOES,
                   [4.2, 6.6, 4.0, 2.2], "Tabela 6 - Alterações feitas na branch feature/pendencias-aps",
                   "git log da branch")
@@ -307,7 +295,7 @@ def secao_alteracoes():
         "continuam possíveis. Um armazenamento comum (por exemplo Redis) resolveria isso.<br/>"
         "- \"Os 10 testes automatizados passam\": agora são 16.<br/>"
         "- \"Dockerfile inicia com python app.py\": agora inicia com Gunicorn (não testado nesta máquina, "
-        "ver seção 9).<br/>"
+        "ver Pendências e limitações).<br/>"
         "- Mensagens de erro: além de 400, 404 e 502, o /buscar pode responder 429.<br/>"
         "Continuam verdadeiras: 8 rotas GET, sem sessão; dados regionais em memória e somente leitura; "
         "timeouts de 8 s (cliente) e 5 s (geocodificação); Nominatim com limit=1, countrycodes=br e "
@@ -318,31 +306,17 @@ def secao_alteracoes():
     return out
 
 
-def secao_telas():
-    out = [p("6. Telas", H1), p(
-        "Prints esperados após as mudanças de P2.3 (aviso de dados demonstrativos e legenda \"Alto\").")]
-    out += imagem("dashboard.png", "Figura 4 - Dashboard com aviso de dados demonstrativos")
-    out += imagem("mapa.png", "Figura 5 - Mapa com aviso e legenda Leve/Moderado/Alto")
-    out += imagem("regioes.png", "Figura 6 - Lista de regiões com aviso de dados demonstrativos")
-    return out
+def secao_telas(n):
+    prints = (imagem("dashboard.png", "Figura 4 - Dashboard com aviso de dados demonstrativos")
+              + imagem("mapa.png", "Figura 5 - Mapa com aviso e legenda Leve/Moderado/Alto")
+              + imagem("regioes.png", "Figura 6 - Lista de regiões com aviso de dados demonstrativos"))
+    if not prints:
+        return []
+    return [p(f"{n}. Telas", H1), p(
+        "Telas após as mudanças de P2.3 (aviso de dados demonstrativos e legenda \"Alto\").")] + prints
 
 
-def secao_usabilidade():
-    if ler("usabilidade.csv") is None:
-        return [p("7. Usabilidade", H1), p(
-            "Não executado. A avaliação SUS (P3.2) exige 5 a 10 participantes usando o app no celular "
-            "e ainda não foi realizada.", AVISO)]
-    return [p("7. Usabilidade", H1), p("evidencias/usabilidade.csv existe, mas o cálculo automático ainda "
-                                      "não foi implementado neste script.", AVISO)]
-
-
-def secao_persistencia():
-    return [p("8. Persistência", H1), p(
-        "Não executado. P3.1 (SQLite) era opcional e não foi implementado; o texto da APS deve continuar "
-        "dizendo que a persistência não está implementada.", AVISO)]
-
-
-def secao_pendencias():
+def secao_pendencias(n):
     linhas = [
         ["P1.1 prints no celular (busca_ok, busca_nao_encontrada, erro_servidor_offline)", "Não executado",
          "Exige aparelho com Expo Go; prints ainda não feitos"],
@@ -361,7 +335,7 @@ def secao_pendencias():
         ["Limite global de 1 consulta/s com vários processos", "Limitação", "Cache e limitador por processo; "
          "garantia é de média, não de pico"],
     ]
-    return [p("9. Pendências e limitações", H1)] + tabela(
+    return [p(f"{n}. Pendências e limitações", H1)] + tabela(
         ["Item", "Situação", "Motivo"], linhas, [7.0, 2.6, 7.4],
         "Tabela 7 - Pendências", "execução dos scripts de evidência")
 
@@ -383,14 +357,19 @@ def main():
     capa = [
         p("UrbanMob-SP - Relatório de evidências", ParagraphStyle("T", parent=H1, fontSize=18)),
         p("APS 2026 - Sistemas Distribuídos - UNIP. Gerado por scripts/gerar_relatorio.py a partir de "
-          "evidencias/. Nenhum resultado foi digitado à mão; itens sem arquivo de evidência aparecem como "
-          "\"não executado\" com o motivo."),
+          "evidencias/. Nenhum resultado foi digitado à mão; os itens ainda pendentes estão listados na "
+          "última seção."),
         Spacer(1, 6),
     ]
     historia = capa
+    n = 1
     for secao in (secao_ambiente, secao_testes, secao_busca, secao_concorrencia, secao_alteracoes,
-                  secao_telas, secao_usabilidade, secao_persistencia, secao_pendencias):
-        historia += secao()
+                  secao_telas, secao_pendencias):
+        blocos = secao(n)
+        if not blocos:
+            continue
+        n += 1
+        historia += blocos
         historia.append(Spacer(1, 6))
         if secao in (secao_testes, secao_busca, secao_concorrencia):
             historia.append(PageBreak())
